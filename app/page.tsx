@@ -391,10 +391,12 @@ export default function Home() {
               id="codigo"
               type="password"
               value={codigo}
-              onChange={(e) => setCodigo(e.target.value)}
+              onChange={(e) =>
+                setCodigo(e.target.value.toUpperCase())
+              }
               placeholder="Ingresa tu código secreto"
               autoComplete="off"
-              maxLength={12}
+              maxLength={5}
               required
               disabled={ocupado}
             />
