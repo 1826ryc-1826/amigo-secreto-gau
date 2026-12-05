@@ -1,0 +1,88 @@
+
+:root {
+  --verde: #14532d;
+  --verde-oscuro: #052e16;
+  --verde-claro: #dcfce7;
+  --rojo: #b91c1c;
+  --dorado: #d4a853;
+  --crema: #fffaf0;
+  --blanco: #ffffff;
+  --texto: #1f2937;
+  --borde: #e2e8e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(
+    135deg,
+    #052e16,
+    #14532d,
+    #166534
+  );
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: white;
+  color: var(--texto);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--dorado);
+  outline-offset: 1px;
+}
+
+button {
+  border-radius: 10px;
+  transition: opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+::selection {
+  background: #f5d78e;
+  color: #052e16;
+}
