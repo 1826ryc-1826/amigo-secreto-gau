@@ -53,7 +53,12 @@ function comparar(a: string, b: string) {
 }
 
 function generarCodigo() {
-  return randomBytes(9).toString("base64url");
+  const caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+  return Array.from(
+    { length: 5 },
+    () => caracteres[randomInt(caracteres.length)]
+  ).join("");
 }
 
 function administradorValido(codigo: string) {
@@ -210,7 +215,7 @@ export async function POST(req: NextRequest) {
       if (
         !participante ||
         !comparar(
-          hash(codigo.trim()),
+          hash(codigo.trim().toUpperCase()),
           participante.codigo_hash
         )
       ) {
